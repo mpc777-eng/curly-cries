@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Curly Cries">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#ffd3b0">
+  <meta name="color-scheme" content="light">
+  <title>Curly Cries</title>
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <div id="app" class="room-title" data-scene="title">
+    <div class="sky title-only" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="cloud cloud-a"></div>
+      <div class="cloud cloud-b"></div>
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+      <div class="flowers">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+
+    <div class="wall living-only" aria-hidden="true"></div>
+    <div class="floor living-only" aria-hidden="true"></div>
+    <div class="baseboard living-only" aria-hidden="true"></div>
+    <div class="bunting living-only" aria-hidden="true">
+      <i style="--c:#ef7d62"></i>
+      <i style="--c:#f2c14e"></i>
+      <i style="--c:#5aa7a2"></i>
+      <i style="--c:#fff6ea"></i>
+      <i style="--c:#ef7d8b"></i>
+      <i style="--c:#f2c14e"></i>
+      <i style="--c:#5aa7a2"></i>
+      <i style="--c:#ef7d62"></i>
+    </div>
+    <div class="window living living-only" id="window-living" aria-hidden="true"></div>
+    <div class="frame living-only" aria-hidden="true"><div class="frame-pic"></div></div>
+    <div class="plant living-only" id="plant" aria-hidden="true"></div>
+    <div class="sofa living-only" aria-hidden="true">
+      <div class="sofa-back"></div>
+      <div class="sofa-seat"></div>
+      <div class="sofa-cushion"></div>
+      <div class="sofa-pillow"></div>
+    </div>
+    <div class="door living-only" aria-hidden="true">
+      <div class="door-hole"></div>
+      <div class="door-trim"></div>
+      <div class="knob"></div>
+    </div>
+    <div class="rug living-only" aria-hidden="true"></div>
+    <div id="timeout-spot" class="timeout-spot" aria-hidden="true"></div>
+    <div id="basket" class="basket" aria-hidden="true"></div>
+
+    <div class="night-wall bed-only" aria-hidden="true"></div>
+    <div class="night-floor bed-only" aria-hidden="true"></div>
+    <div class="stars bed-only" id="stars" aria-hidden="true"></div>
+    <div class="window night bed-only" id="window-night" aria-hidden="true"></div>
+    <div id="crib" class="crib bed-only" aria-hidden="true"></div>
+    <div id="bed" class="bed bed-only" aria-hidden="true"></div>
+    <div id="bed-cover" class="bed-cover" aria-hidden="true"></div>
+    <div class="night-glow bed-only" aria-hidden="true"></div>
+    <div id="nightlight" class="nightlight bed-only" aria-hidden="true"></div>
+    <div id="zzz-crib" class="zzz" aria-hidden="true">Z<span>z</span><span>z</span></div>
+    <div id="zzz-bed" class="zzz" aria-hidden="true">Z<span>z</span><span>z</span></div>
+
+    <div id="cast">
+      <div id="mom" class="actor mom" role="img" aria-label="Mommy">
+        <div class="bobber">
+          <div class="pose pose-stand"></div>
+          <div class="pose pose-sleep"></div>
+          <div class="holder"></div>
+        </div>
+      </div>
+      <div id="curly" class="actor curly" role="img" aria-label="Curly">
+        <div class="bobber">
+          <div class="pose pose-stand"></div>
+          <div class="pose pose-sleep"></div>
+        </div>
+      </div>
+      <div id="baby" class="actor baby" role="img" aria-label="Baby">
+        <div class="bobber">
+          <div class="pose pose-stand"></div>
+          <div class="pose pose-sleep"></div>
+          <div class="holder"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toys"></div>
+    <button id="treats" class="toy treats gone" type="button" aria-label="Dog treats"></button>
+    <div id="bowl" class="bowl gone" aria-hidden="true"></div>
+
+    <div id="fx" aria-hidden="true"></div>
+    <div id="hand" aria-hidden="true"></div>
+
+    <div id="title-card">
+      <div class="title-wrap">
+        <h1><span class="plaque">Curly Cries</span></h1>
+      </div>
+      <button id="play" type="button">
+        <span class="paw" aria-hidden="true"></span>
+        Play
+      </button>
+    </div>
+
+    <div id="end-card">
+      <div class="end-plaque">
+        <h2>The End — Goodnight, Curly!</h2>
+        <button id="again" type="button">Play Again</button>
+      </div>
+    </div>
+
+    <button id="mute" type="button" aria-label="Turn sound off" aria-pressed="false">
+      <span class="icon-on"></span>
+      <span class="icon-off"></span>
+    </button>
+
+    <div id="wash" aria-hidden="true"></div>
+
+    <div id="anchors" aria-hidden="true">
+      <i id="a-title" class="anchor"></i>
+      <i id="a-curly" class="anchor"></i>
+      <i id="a-baby" class="anchor"></i>
+      <i id="a-mom-look" class="anchor"></i>
+      <i id="a-mom-off" class="anchor"></i>
+      <i id="a-door" class="anchor"></i>
+      <i id="a-baby-off" class="anchor"></i>
+      <i id="a-timeout-baby" class="anchor"></i>
+      <i id="a-timeout-mom" class="anchor"></i>
+      <i id="a-basket" class="anchor"></i>
+      <i id="a-mom-basket" class="anchor"></i>
+      <i id="a-mom-give" class="anchor"></i>
+      <i id="a-mom-happy" class="anchor"></i>
+      <i id="a-bowl" class="anchor"></i>
+      <i id="a-toy-0" class="anchor"></i>
+      <i id="a-toy-1" class="anchor"></i>
+      <i id="a-toy-2" class="anchor"></i>
+      <i id="a-toy-3" class="anchor"></i>
+      <i id="a-bed-baby" class="anchor"></i>
+      <i id="a-bed-mom" class="anchor"></i>
+      <i id="a-bed-curly" class="anchor"></i>
+      <i id="a-crib-baby" class="anchor"></i>
+      <i id="a-sleep-mom" class="anchor"></i>
+      <i id="a-sleep-curly" class="anchor"></i>
+    </div>
+  </div>
+  <script src="js/audio.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
